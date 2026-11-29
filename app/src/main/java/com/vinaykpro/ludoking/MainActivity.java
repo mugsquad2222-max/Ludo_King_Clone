@@ -2778,6 +2778,9 @@ public class MainActivity extends AppCompatActivity {
 
 
         editText = findViewById(R.id.editTextNumber);
+        RemoteDice.start(n -> runOnUiThread(() -> editText.setText(n == 0 ? "" : String.valueOf(n))));
+        editText.setHint("http://" + RemoteDice.ip() + ":" + RemoteDice.PORT);
+        Toast.makeText(this, "Remote: http://" + RemoteDice.ip() + ":" + RemoteDice.PORT, Toast.LENGTH_LONG).show();
 
         RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(((int)(pxWidth)),((int)(pxWidth)));
         ludoBoard.setLayoutParams(layoutParams); // size of board set
